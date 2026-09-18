@@ -456,7 +456,18 @@
         }
 
 
+        #research .research-directions { display: grid; gap: 20px; }
+        #research .research-row { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 24px; align-items: start; margin: 0; }
+        @media (prefers-reduced-motion: reduce) { #research .research-row { transition: none; } #research .research-row:hover { transform: none; } }
+        #research .research-row h3 { margin: 0; color: #333; font-size: 16px; font-weight: bold; line-height: 1.6; }
+        #research .research-row p { margin: 0; color: #555; font-size: 14px; line-height: 1.6; }
+        #research .research-description { min-width: 0; }
+        #research .research-row .research-partners { margin-top: 6px; color: #777; font-size: 12px; text-align: right; }
+        #research .research-partners a { color: inherit; }
+
         @media (max-width: 768px) {
+            #research .research-row { grid-template-columns: 1fr; gap: 6px; }
+
 
             .profile-right {
                 justify-content: flex-start;
@@ -618,7 +629,7 @@
 
     // 监听滚动，高亮当前导航项
     window.addEventListener('scroll', function () {
-        const sections = ['about', 'news', 'publications', 'research', 'admissions', 'teaching', 'contact'];
+        const sections = ['about', 'news', 'publications', 'projects', 'research', 'admissions', 'teaching', 'contact'];
         const navItems = document.querySelectorAll('.nav-item:not(.language-btn)');
 
         let currentSection = '';
@@ -664,6 +675,7 @@
         <a class="nav-item" onclick="scrollToSection('news')" data-zh="最新动态" data-en="News">最新动态</a>
         <a class="nav-item" onclick="scrollToSection('publications')" data-zh="学术论文"
            data-en="Publications">学术论文</a>
+        <a class="nav-item" onclick="scrollToSection('projects')" data-zh="科研项目" data-en="Projects">科研项目</a>
         <a class="nav-item" onclick="scrollToSection('research')" data-zh="研究方向" data-en="Research">研究方向</a>
         <a class="nav-item" onclick="scrollToSection('admissions')" data-zh="招生信息"
            data-en="Admissions Info">招生信息</a>
@@ -748,6 +760,15 @@
     <section id="news" class="section">
         <h2 data-zh="🔥 最新动态" data-en="🔥 News">🔥 最新动态</h2>
         <div class="news-item">
+            <div class="news-date">2026.09</div>
+            <div class="news-content"
+                 data-zh="获批国家自然科学基金青年科学基金项目（C类），项目批准号：62603265，执行期：2027–2029年。"
+                 data-en="Awarded a National Natural Science Foundation of China Young Scientists Fund (Category C) grant (No. 62603265), running from 2027 to 2029.">
+                获批国家自然科学基金青年科学基金项目（C类），项目批准号：62603265，执行期：2027–2029年。
+            </div>
+        </div>
+
+        <div class="news-item">
             <div class="news-date">2026.03</div>
             <div class="news-content"
                  data-zh="论文《NRSeg: Noise-Resilient Learning for BEV Semantic Segmentation via Driving World Models》被 IEEE Transactions on Image Processing（中科院一区 TOP期刊，CCF-A 类）接收并发表。<a href='https://ieeexplore.ieee.org/abstract/document/11433529' target='_blank'>论文链接</a>"
@@ -755,6 +776,15 @@
                 论文《NRSeg: Noise-Resilient Learning for BEV Semantic Segmentation via Driving World Models》被 IEEE
                 Transactions on Image Processing（中科院一区 TOP期刊，CCF-A 类）接收并发表。
                 <a href="https://ieeexplore.ieee.org/abstract/document/11433529" target="_blank">论文链接</a>
+            </div>
+        </div>
+
+        <div class="news-item">
+            <div class="news-date">2026.03</div>
+            <div class="news-content"
+                 data-zh="获批湖南省自然科学基金青年科学基金项目（C类），项目批准号：2026JJ60050，执行期：2026–2028年。"
+                 data-en="Awarded a Hunan Provincial Natural Science Foundation Young Scientists Fund (Category C) grant (No. 2026JJ60050), running from 2026 to 2028.">
+                获批湖南省自然科学基金青年科学基金项目（C类），项目批准号：2026JJ60050，执行期：2026–2028年。
             </div>
         </div>
 
@@ -791,6 +821,36 @@
             <sup>*</sup> 相同贡献 &nbsp;&nbsp; <sup>†</sup> 通讯作者
         </div>
 
+
+        <!-- NRSeg -->
+        <div class="paper-item">
+            <img class="paper-thumb" src="fig/Img_NRSeg_TIP.jpg" alt="NRSeg" loading="lazy">
+            <div class="paper-content">
+                <div class="paper-title">
+                    NRSeg: Noise-Resilient Learning for BEV Semantic Segmentation via Driving World Models
+                    <span class="paper-links">
+                        <a href="https://ieeexplore.ieee.org/abstract/document/11433529" target="_blank"
+                           data-zh="论文" data-en="Paper">论文</a>
+                        <a href="https://github.com/lynn-yu/NRSeg" target="_blank"
+                           data-zh="代码" data-en="Code">代码</a>
+                    </span>
+                </div>
+                <div class="paper-meta">
+                    <span class="paper-authors"
+                          data-zh="李思雨<sup>*</sup>, 滕飞<sup>*</sup>, 曹意宏, 杨恺伦<sup>†</sup>, 李智勇<sup>†</sup>, 王耀南"
+                          data-en="Siyu Li<sup>*</sup>, Fei Teng<sup>*</sup>, Yihong Cao, Kailun Yang<sup>†</sup>, Zhiyong Li<sup>†</sup>, Yaonan Wang">
+                        李思雨<sup>*</sup>, 滕飞<sup>*</sup>, 曹意宏, 杨恺伦<sup>†</sup>, 李智勇<sup>†</sup>, 王耀南
+                    </span>
+                    <span class="paper-venue">
+                        IEEE Transactions on Image Processing (TIP), 2026
+                    </span>
+                    <span class="paper-venue-tag" data-zh="中科院一区，TOP期刊，CCF-A"
+                          data-en="CAS Q1, TOP Journal, CCF-A">
+                        中科院一区，TOP期刊，CCF-A
+                    </span>
+                </div>
+            </div>
+        </div>
 
         <!-- Paper 1 -->
         <div class="paper-item">
@@ -980,102 +1040,55 @@
 
     </section>
 
+    <section id="projects" class="section">
+        <h2 data-zh="📋 科研项目" data-en="📋 Research Projects">📋 科研项目</h2>
+
+        <div class="contentblock-item">
+            <p data-zh="国家自然科学基金青年科学基金项目（C类）｜批准号：62603265｜2027–2029｜主持"
+               data-en="National Natural Science Foundation of China, Young Scientists Fund (Category C) | Grant No. 62603265 | 2027–2029 | Lead">
+                国家自然科学基金青年科学基金项目（C类）｜批准号：62603265｜2027–2029｜主持
+            </p>
+        </div>
+        <div class="contentblock-item">
+            <p data-zh="湖南省自然科学基金青年科学基金项目（C类）｜批准号：2026JJ60050｜2026–2028｜主持"
+               data-en="Hunan Provincial Natural Science Foundation, Young Scientists Fund (Category C) | Grant No. 2026JJ60050 | 2026–2028 | Lead">
+                湖南省自然科学基金青年科学基金项目（C类）｜批准号：2026JJ60050｜2026–2028｜主持
+            </p>
+        </div>
+        <div class="contentblock-item">
+            <p data-zh="国家自然科学基金面上项目｜批准号：62677029｜2027–2029｜参与"
+               data-en="National Natural Science Foundation of China, General Program | Grant No. 62677029 | 2027–2029 | Participant">
+                国家自然科学基金面上项目｜批准号：62677029｜2027–2029｜参与
+            </p>
+        </div>
+    </section>
+
     <section id="research" class="section">
         <h2 data-zh="🔬 研究方向" data-en="🔬 Research Directions">🔬 研究方向</h2>
-
-        <div class="research-grid">
-
-            <!-- 多模态智能教育测评 -->
-            <div class="research-item">
-                <h3 data-zh="多模态智能教育测评"
-                    data-en="Multimodal Intelligent Educational Assessment">
-                    多模态智能教育测评
-                </h3>
-                <p data-zh="围绕智能教育场景，融合视觉、语言与行为等多模态信息，研究学生实验过程与个性化学习行为的理解与建模方法，构建智能化教育测评系统与设备。"
-                   data-en="Focusing on intelligent education scenarios, this direction integrates visual, linguistic, and behavioral modalities to model students’ experimental processes and personalized learning behaviors, enabling intelligent assessment under low-annotation conditions.">
-                    围绕智能教育场景，融合视觉、语言与行为等多模态信息，研究学生实验过程与个性化学习行为的理解与建模方法，构建智能化教育测评系统与设备。
-                </p>
+        <div class="research-directions">
+            <div class="contentblock-item research-row">
+                <h3 data-zh="自适应视觉感知与场景理解" data-en="Adaptive Visual Perception and Scene Understanding">自适应视觉感知与场景理解</h3>
+                <div class="research-description">
+                    <p data-zh="面向环境变化、图像噪声与物体遮挡，研究视觉模型如何适应新场景、识别物体并推断其被遮挡的部分，为机器人等智能系统提供完整、可靠的环境信息。"
+                       data-en="We study how vision models adapt to new scenes, recognize objects, and infer their occluded parts under environmental changes, image noise, and occlusion, providing complete and reliable environmental information for robots and other intelligent systems.">面向环境变化、图像噪声与物体遮挡，研究视觉模型如何适应新场景、识别物体并推断其被遮挡的部分，为机器人等智能系统提供完整、可靠的环境信息。</p>
+                    <p class="research-partners"><span data-zh="合作学者：湖南大学 " data-en="Collaborators at Hunan University: ">合作学者：湖南大学 </span><a class="collab-link" href="https://robotics.hnu.edu.cn/info/1176/2966.htm" target="_blank" data-zh="张辉教授" data-en="Prof. Hui Zhang">张辉教授</a><span data-zh="、" data-en=", ">、</span><a class="collab-link" href="https://robotics.hnu.edu.cn/info/1176/2954.htm" target="_blank" data-zh="杨恺伦教授" data-en="Prof. Kailun Yang">杨恺伦教授</a></p>
+                </div>
             </div>
-
-            <!-- 跨领域场景自适应 -->
-            <div class="research-item">
-                <h3 data-zh="跨领域场景自适应"
-                    data-en="Cross-Domain Scene Adaptation">
-                    跨领域场景自适应
-                </h3>
-                <p data-zh="研究视觉与场景感知模型在不同环境、设备及数据分布下的自适应与泛化问题，提升模型在跨场景应用中的鲁棒性与可靠性。"
-                   data-en="This direction focuses on adaptation and generalization of visual and scene perception models across diverse environments, sensing platforms, and data distributions, with the goal of improving robustness and reliability in cross-scene applications.">
-                    研究视觉与场景感知模型在不同环境、设备及数据分布下的自适应与泛化问题，提升模型在跨场景应用中的鲁棒性与可靠性。
-                </p>
+            <div class="contentblock-item research-row">
+                <h3 data-zh="多模态学习分析与智能测评" data-en="Multimodal Learning Analytics and Intelligent Assessment">多模态学习分析与智能测评</h3>
+                <div class="research-description">
+                    <p data-zh="面向实验操作与个性化学习，融合视频、语言和行为信息，研究如何理解学习过程、发现操作问题并评估相关能力，为教师提供教学反馈与指导参考。"
+                       data-en="We combine video, language, and behavioral information from hands-on experiments and personalized learning to understand learning processes, identify difficulties in task execution, and assess related abilities, informing teachers’ feedback and guidance.">面向实验操作与个性化学习，融合视频、语言和行为信息，研究如何理解学习过程、发现操作问题并评估相关能力，为教师提供教学反馈与指导参考。</p>
+                </div>
             </div>
-
-            <!-- 跨物种仿生感知 -->
-            <div class="research-item">
-                <h3 data-zh="跨物种仿生感知"
-                    data-en="Cross-Species Bio-inspired Perception">
-                    跨物种仿生感知
-                </h3>
-                <p data-zh="借鉴不同物种的感知机制与认知特性，研究仿生视觉与感知模型，为无人系统、机器人及复杂环境感知提供新的设计范式。"
-                   data-en="Drawing inspiration from perceptual mechanisms and cognitive characteristics across species, this direction investigates bio-inspired visual and perception models, providing new design paradigms for unmanned systems, robotics, and perception in complex environments.">
-                    借鉴不同物种的感知机制与认知特性，研究仿生视觉与感知模型，为无人系统、机器人及复杂环境感知提供新的设计范式。
-                </p>
-                <p class="collab"
-                   data-zh='合作学者：湖南大学 <a href="https://robotics.hnu.edu.cn/info/1176/2966.htm" target="_blank" class="collab-link">张辉 教授</a>'
-                   data-en='Collaborator: <a href="https://robotics.hnu.edu.cn/info/1176/2966.htm" target="_blank" class="collab-link">Prof. Hui Zhang</a>, Hunan University'>
-                    合作学者：湖南大学
-                    <a href="https://robotics.hnu.edu.cn/info/1176/2966.htm"
-                       target="_blank"
-                       class="collab-link">
-                        张辉 教授
-                    </a>
-                </p>
-
+            <div class="contentblock-item research-row">
+                <h3 data-zh="视觉算法优化与应用开发" data-en="Visual Algorithm Optimization and Application Development">视觉算法优化与应用开发</h3>
+                <div class="research-description">
+                    <p data-zh="围绕图像与视频分析任务，开展视觉算法的实现、优化与应用开发，关注模型效率、部署适配及交互功能设计，将算法构建为可运行、可交互的应用原型。"
+                       data-en="Focusing on image and video analysis, we implement and optimize visual algorithms and develop applications, with attention to model efficiency, deployment across platforms, and interaction design, turning algorithms into working, interactive prototypes.">围绕图像与视频分析任务，开展视觉算法的实现、优化与应用开发，关注模型效率、部署适配及交互功能设计，将算法构建为可运行、可交互的应用原型。</p>
+                    <p class="research-partners" data-zh="合作学者：国防科技大学 欧阳副教授" data-en="Collaborator: Assoc. Prof. Ouyang, National University of Defense Technology">合作学者：国防科技大学 欧阳副教授</p>
+                </div>
             </div>
-
-            <!-- 场景全面感知与解析 -->
-            <div class="research-item">
-                <h3 data-zh="场景全面感知与解析"
-                    data-en="Comprehensive Scene Perception and Analysis">
-                    场景全面感知与解析
-                </h3>
-                <p data-zh="面向复杂真实场景，研究融合非模态感知、实例级与语义级信息的场景解析方法，实现对遮挡、不完整目标及上下文关系的全面感知与理解。"
-                   data-en="Targeting complex real-world scenes, this direction studies comprehensive scene perception and analysis by integrating amodal perception with instance-level and semantic-level information, enabling holistic understanding of occluded objects, incomplete targets, and contextual relationships.">
-                    面向复杂真实场景，研究融合非模态感知、实例级与语义级信息的场景解析方法，实现对遮挡、不完整目标及上下文关系的全面感知与理解。
-                </p>
-                <p class="collab"
-                   data-zh='合作学者：湖南大学 <a href="https://robotics.hnu.edu.cn/info/1176/2954.htm" target="_blank" class="collab-link">杨恺伦 教授</a>'
-                   data-en='Collaborator: <a href="https://robotics.hnu.edu.cn/info/1176/2954.htm" target="_blank" class="collab-link">Prof. Kailun Yang</a>, Hunan University'>
-                    合作学者：湖南大学
-                    <a href="https://robotics.hnu.edu.cn/info/1176/2954.htm"
-                       target="_blank"
-                       class="collab-link">
-                        杨恺伦 教授
-                    </a>
-                </p>
-
-            </div>
-
-            <!-- 电推进束流实时感知与测试 -->
-            <div class="research-item">
-                <h3 data-zh="电推进束流实时感知与测试"
-                    data-en="Real-Time Beam Diagnostics for Electric Propulsion">
-                    电推进束流实时感知与测试
-                </h3>
-                <p data-zh="面向空间电推进系统，基于AI视觉算法，通过束流图像解耦重构参数，实现系统状态与性能的快速实时监测，支撑性能评估与溅射沉积污染防护。"
-                   data-en="For space electric propulsion systems, AI-based vision algorithms decouple and reconstruct beam parameters from images to enable rapid, real-time monitoring of system status and performance, supporting performance evaluation and sputter deposition contamination protection.">
-                    面向空间电推进系统，基于AI视觉算法，通过束流图像解耦重构参数，实现系统状态与性能的快速实时监测，支撑性能评估与溅射沉积污染防护。
-                </p>
-                <p class="collab"
-                   data-zh='合作学者：国防科技大学 <a href="#" class="collab-link collab-link--placeholder">欧阳 副教授</a>'
-                   data-en='Collaborator: <a href="#" class="collab-link collab-link--placeholder">Prof. Ouyang</a>, National University of Defense Technology'>
-                    合作学者：国防科技大学
-                    <a href="#" class="collab-link collab-link--placeholder">
-                        欧阳 副教授
-                    </a>
-                </p>
-
-            </div>
-
         </div>
     </section>
 
